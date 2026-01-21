@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  app:
+    build: ./docker
+    volumes:
+      - ./:/var/www/html
+      - ./seed:/seed:ro
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+  web:
+    image: nginx:1.25-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+  external:
+    image: nginx:1.25-alpine
+    ports:
+      - "8081:80"
+    volumes:
+      - ./external-site:/usr/share/nginx/html:ro
+      - ./external-site/nginx.conf:/etc/nginx/conf.d/default.conf:ro

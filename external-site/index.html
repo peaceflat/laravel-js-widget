@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>External Site Search Widget</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        margin: 0;
+        background: #0b0b0b;
+        color: #f6f6f6;
+      }
+      .frame {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+      }
+      .widget-only {
+        max-width: 520px;
+        width: 100%;
+        background: #141414;
+        border: 1px solid #2a2a2a;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 16px;
+        font-size: 13px;
+        color: #b5b5b5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="widget-only">
+        <h1>Search Widget Only</h1>
+        <p>外部サイトは検索UIのみを設置した想定です。</p>
+        <div id="ctn-widget"></div>
+        <script
+          src="http://localhost:8080/widget.js"
+          data-target="#ctn-widget"
+          data-title="商品検索"
+          data-placeholder="商品名で検索"
+          data-api="http://localhost:8080/api/products"
+        ></script>
+      </div>
+    </div>
+  </body>
+</html>
